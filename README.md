@@ -1,4 +1,4 @@
-# smb_no_signing_gg
+# smb loopback with debugging
 
 NTLM relay exploit chain with full protocol-level tracing across LDAP, DNS, SMB, and RPC. Built for authorized penetration testing to diagnose why the chain succeeds on some targets and fails on others. Cross-platform: runs on both Linux and Windows.
 
@@ -30,7 +30,7 @@ The PowerShell setup script does the same as the Linux version but adapted for W
 ## Usage
 
 ```bash
-sudo python3 smb_no_signing_gg.py -u 'CORP\jsmith' -p 'Summer2025!' -d 192.168.1.50 --dns-ip 10.10.10.1 --dc-fqdn dc01.corp.local --relay-target srv01.corp.local --coerce-target 10.10.10.20 -M PetitPotam
+sudo python3 smbgg.py -u 'domain.com\jsmith' -p 'Summer2025!' -a 192.168.1.50 --dns-ip 10.10.10.1 --dc-ip 10.10.10.1 --relay-target srv01.domain.com --coerce-target 10.10.10.20 -M PetitPotam --skip-dns --coercion-selftest --relay-debug
 ```
 
 The tool needs root (sudo) because ntlmrelayx binds port 445. It automatically finds nxc and other tools in your user's `~/.local/bin` even under sudo, so you do not need any PATH workarounds.
@@ -41,7 +41,7 @@ The tool needs root (sudo) because ntlmrelayx binds port 445. It automatically f
 |------|-------------|
 | `-u` | Domain credentials in `DOMAIN\user` format |
 | `-p` | Password |
-| `-d` | Your attacker IP |
+| `-a` | Your attacker IP |
 | `--dns-ip` | Domain Controller IP (used as DNS server) |
 | `--dc-fqdn` | DC fully qualified domain name (e.g. `dc01.corp.local`) |
 | `--dc-ip` | DC IP, alternative to `--dc-fqdn` (one of the two is required) |
